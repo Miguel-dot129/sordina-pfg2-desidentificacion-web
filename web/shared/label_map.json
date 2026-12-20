@@ -1,0 +1,82 @@
+{
+  "_comment": "Tabla compartida de mapeo entity_label -> entity_class para sordina-spans/0.1 (fuente única para Python y JavaScript).",
+  "valid_classes": [
+    "PERSONA",
+    "LUGAR",
+    "ORGANIZACION",
+    "FECHA",
+    "EDAD",
+    "CONTACTO",
+    "IDENTIFICADOR",
+    "PROFESION",
+    "OTRO"
+  ],
+  "label_to_class": {
+    "FIRSTNAME": "PERSONA",
+    "LASTNAME": "PERSONA",
+    "MIDDLENAME": "PERSONA",
+    "PREFIX": "PERSONA",
+    "PER": "PERSONA",
+
+    "BUILDINGNUMBER": "LUGAR",
+    "CITY": "LUGAR",
+    "COUNTY": "LUGAR",
+    "GPSCOORDINATES": "LUGAR",
+    "ORDINALDIRECTION": "LUGAR",
+    "SECONDARYADDRESS": "LUGAR",
+    "STATE": "LUGAR",
+    "STREET": "LUGAR",
+    "ZIPCODE": "LUGAR",
+    "LOC": "LUGAR",
+
+    "ORGANIZATION": "ORGANIZACION",
+    "JOBDEPARTMENT": "ORGANIZACION",
+    "CREDITCARDISSUER": "ORGANIZACION",
+    "ORG": "ORGANIZACION",
+
+    "DATE": "FECHA",
+    "DATEOFBIRTH": "FECHA",
+    "TIME": "FECHA",
+
+    "AGE": "EDAD",
+
+    "EMAIL": "CONTACTO",
+    "PHONE": "CONTACTO",
+    "URL": "CONTACTO",
+
+    "ACCOUNTNAME": "IDENTIFICADOR",
+    "BANKACCOUNT": "IDENTIFICADOR",
+    "BIC": "IDENTIFICADOR",
+    "BITCOINADDRESS": "IDENTIFICADOR",
+    "CREDITCARD": "IDENTIFICADOR",
+    "CVV": "IDENTIFICADOR",
+    "ETHEREUMADDRESS": "IDENTIFICADOR",
+    "IBAN": "IDENTIFICADOR",
+    "IMEI": "IDENTIFICADOR",
+    "IPADDRESS": "IDENTIFICADOR",
+    "LITECOINADDRESS": "IDENTIFICADOR",
+    "MACADDRESS": "IDENTIFICADOR",
+    "MASKEDNUMBER": "IDENTIFICADOR",
+    "PASSWORD": "IDENTIFICADOR",
+    "PIN": "IDENTIFICADOR",
+    "SSN": "IDENTIFICADOR",
+    "USERAGENT": "IDENTIFICADOR",
+    "USERNAME": "IDENTIFICADOR",
+    "VIN": "IDENTIFICADOR",
+    "VRM": "IDENTIFICADOR",
+
+    "JOBTITLE": "PROFESION",
+    "OCCUPATION": "PROFESION",
+
+    "AMOUNT": "OTRO",
+    "CURRENCY": "OTRO",
+    "CURRENCYCODE": "OTRO",
+    "CURRENCYNAME": "OTRO",
+    "CURRENCYSYMBOL": "OTRO",
+    "EYECOLOR": "OTRO",
+    "GENDER": "OTRO",
+    "HEIGHT": "OTRO",
+    "SEX": "OTRO",
+    "MISC": "OTRO"
+  }
+}

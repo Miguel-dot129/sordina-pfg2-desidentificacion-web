@@ -1,0 +1,106 @@
+{
+  "_comment": "Conjunto de 20 textos 100 % sintéticos (inventados) para validación de Hito 1 (Python vs. Navegador). Ningún dato corresponde a personas reales.",
+  "dataset_id": "sordina-h1-synthetic-20",
+  "documents": [
+    {
+      "doc_id": "syn-0001",
+      "notes": "Caso típico con persona, edad, lugar y fecha",
+      "text": "Marta Gómez, de 34 años, vive en El Casar desde marzo de 2024 y acude a consulta por insomnio persistente."
+    },
+    {
+      "doc_id": "syn-0002",
+      "notes": "Nombre completo, DNI, teléfono y correo electrónico",
+      "text": "El paciente Carlos Navarro Ruiz, con DNI 12345678Z, facilitó su teléfono +34 612 345 678 y correo carlos.navarro@ejemplo.es para el seguimiento."
+    },
+    {
+      "doc_id": "syn-0003",
+      "notes": "Dirección postal completa y hospital",
+      "text": "Elena Morales reside en Calle Mayor 18, 28013 Madrid, y fue derivada desde el Hospital Universitario La Paz el 14/02/2025."
+    },
+    {
+      "doc_id": "syn-0004",
+      "notes": "Profesión, empresa y ciudad",
+      "text": "Javier Serrano trabaja como ingeniero informático en Tecnored Ibérica en Sevilla y refiere estrés laboral desde octubre de 2024."
+    },
+    {
+      "doc_id": "syn-0005",
+      "notes": "Fecha de nacimiento y centro de salud",
+      "text": "Paciente nacida el 03/11/1988, atendida en el Centro de Salud Vallecas por ansiedad generalizada y episodios de taquicardia."
+    },
+    {
+      "doc_id": "syn-0006",
+      "notes": "Múltiples personas (paciente y familiar)",
+      "text": "Lucía Ortega acude acompañada de su hermano Daniel Ortega; ambos viven en Valencia y mencionan conflictos familiares recientes."
+    },
+    {
+      "doc_id": "syn-0007",
+      "notes": "Datos bancarios y facturación sintética",
+      "text": "Para la gestión administrativa, Sofía Herrera proporcionó el IBAN ES91 2100 0418 4502 0005 1332 y su domicilio en Avenida de América 45, Zaragoza."
+    },
+    {
+      "doc_id": "syn-0008",
+      "notes": "Contacto telefónico fijo y horario de cita",
+      "text": "Se concierta próxima sesión con Alberto Domínguez el 22 de enero de 2026 a las 16:30 tras confirmar en el 914 555 210."
+    },
+    {
+      "doc_id": "syn-0009",
+      "notes": "Profesión sanitaria y localidad",
+      "text": "Raquel Campos, enfermera de 41 años en Bilbao, describe agotamiento emocional tras varios turnos nocturnos consecutivos."
+    },
+    {
+      "doc_id": "syn-0010",
+      "notes": "Usuario, correo y URL de teleconsulta",
+      "text": "El paciente con usuario p_ramirez89 escribió desde pedro.ramirez@correo-ficticio.org solicitando enlace en https://consulta.ejemplo.local/sala4."
+    },
+    {
+      "doc_id": "syn-0011",
+      "notes": "Tildes abundantes (prueba de normalización NFC y strip_accents)",
+      "text": "Ángel Pérez-Gómez, médico residente en Málaga, acudió el sábado 8 de noviembre de 2025 por dificultad para concentrarse."
+    },
+    {
+      "doc_id": "syn-0012",
+      "notes": "Organización educativa y edad",
+      "text": "Estudiante de 21 años matriculado en la Universidad Politécnica de Madrid refiere bloqueo ante exámenes orales."
+    },
+    {
+      "doc_id": "syn-0013",
+      "notes": "Dirección con código postal y provincia",
+      "text": "Beatriz León trasladó su residencia a Paseo de la Castellana 120, 28046 Madrid, tras haber vivido cinco años en Toledo."
+    },
+    {
+      "doc_id": "syn-0014",
+      "notes": "Referencia a terapeuta y clínica",
+      "text": "La psicóloga Dra. Carmen Vidal deriva el caso desde Clínica Horizonte a la unidad de terapia cognitivo-conductual el 05/09/2025."
+    },
+    {
+      "doc_id": "syn-0015",
+      "notes": "Identificador de seguridad social ficticio y fecha",
+      "text": "Se registra la ficha de Tomás Blanco con número de afiliación 28/12345678/90, revisada el 19/12/2025 sin incidencias."
+    },
+    {
+      "doc_id": "syn-0016",
+      "notes": "Párrafo más largo (~65 palabras) con varias entidades mezcladas",
+      "text": "Patricia Ruiz, arquitecta de 38 años residente en Granada, acude el 12 de marzo de 2026 acompañada por su pareja Marcos Gil. Refiere que desde su traslado laboral a la sede de Constructora Sur en Calle Recogidas 14 ha aumentado su irritabilidad. Facilita como contacto urgente patricia.ruiz@dominio.test y teléfono 600 987 654."
+    },
+    {
+      "doc_id": "syn-0017",
+      "notes": "Dirección IP y datos técnicos",
+      "text": "Durante la sesión remota, Fernando Castro reportó cortes desde la dirección IP 192.168.10.42 mientras se conectaba desde Salamanca."
+    },
+    {
+      "doc_id": "syn-0018",
+      "notes": "Importe, moneda y lugar",
+      "text": "Isabel Vega indicó que el coste mensual de 180 euros en su residencia de Alicante le genera preocupación constante."
+    },
+    {
+      "doc_id": "syn-0019",
+      "notes": "Caso negativo: sin entidades personales (debe producir spans vacíos o mínimos)",
+      "text": "El paciente refiere mejoría progresiva del descanso nocturno tras aplicar técnicas de respiración diafragmática y reducir el consumo de cafeína."
+    },
+    {
+      "doc_id": "syn-0020",
+      "notes": "Fixture obligatorio Unicode: emojis fuera del plano básico (UTF-16 != puntos de código)",
+      "text": "📋 Nota clínica 😊: Laura Méndez vive en 🏥 Sevilla y su teléfono 📞 es +34 655 111 222 desde el 01/04/2025."
+    }
+  ]
+}

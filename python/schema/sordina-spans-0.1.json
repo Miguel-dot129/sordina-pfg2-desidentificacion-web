@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sordina.innotep.upm.es/schema/sordina-spans-0.1.json",
+  "title": "sordina-spans/0.1",
+  "description": "Esquema JSON local de sordina-spans/0.1 derivado de la Guía de trabajo de SORDINA (PFG 2). Se sustituirá por el oficial del repositorio común en cuanto se conceda acceso.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "doc_id",
+    "text_sha256",
+    "text_length",
+    "producer",
+    "created_at",
+    "spans"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "sordina-spans/0.1"
+    },
+    "doc_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "text_length": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "version",
+        "model_id",
+        "model_sha256",
+        "quantization",
+        "runtime",
+        "runtime_version"
+      ],
+      "properties": {
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": ["string", "null"]
+        },
+        "model_sha256": {
+          "type": ["string", "null"]
+        },
+        "quantization": {
+          "type": ["string", "null"]
+        },
+        "runtime": {
+          "type": "string",
+          "enum": [
+            "ort-web-wasm",
+            "ort-web-webgpu",
+            "onnxruntime-python",
+            "python"
+          ]
+        },
+        "runtime_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "segmentation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "type": "integer", "minimum": 0 },
+          "end": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "end",
+          "entity_class",
+          "detector",
+          "confidence",
+          "strategy",
+          "replacement",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "entity_class": {
+            "type": "string",
+            "enum": [
+              "PERSONA",
+              "LUGAR",
+              "ORGANIZACION",
+              "FECHA",
+              "EDAD",
+              "CONTACTO",
+              "IDENTIFICADOR",
+              "PROFESION",
+              "OTRO"
+            ]
+          },
+          "entity_label": {
+            "type": ["string", "null"]
+          },
+          "detector": {
+            "type": "string",
+            "enum": ["rule", "ner", "contextual"]
+          },
+          "confidence": {
+            "type": ["number", "null"],
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "strategy": {
+            "enum": ["mask", "generalize", "surrogate", null]
+          },
+          "replacement": {
+            "type": ["string", "null"]
+          },
+          "status": {
+            "type": "string",
+            "const": "proposed"
+          }
+        }
+      }
+    }
+  }
+}
