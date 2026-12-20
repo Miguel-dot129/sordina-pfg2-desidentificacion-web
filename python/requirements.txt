@@ -1,0 +1,15 @@
+# Dependencias del entorno Python para exportación ONNX y referencia (PFG 2 — SORDINA)
+# Se instalan dentro del entorno virtual aislado python/.venv para no alterar el Python global.
+#
+# - torch: carga los pesos originales publicados en Hugging Face y permite trazar/exportar a ONNX.
+# - transformers: descarga y ejecuta el modelo y el tokenizador (AutoModelForTokenClassification / AutoTokenizer).
+# - onnx: valida estructuralmente el archivo .onnx exportado (onnx.checker.check_model).
+# - onnxruntime: ejecuta el archivo .onnx en Python (Banda 2 de la comparativa a tres bandas).
+# - numpy: cálculo numérico para comparar logits entre PyTorch y ONNX Runtime.
+# - jsonschema: validación automática del formato de salida sordina-spans/0.1 (Paso 2).
+
+transformers>=4.44.0,<5.0.0
+onnx>=1.16.0
+onnxruntime>=1.19.0
+numpy>=1.26.0,<2.3.0
+jsonschema>=4.22.0
