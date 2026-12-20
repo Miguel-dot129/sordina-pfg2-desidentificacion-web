@@ -2,9 +2,9 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Puerto local y carpeta raíz desde la que se sirven los archivos
+// Puerto local y carpeta raíz desde la que se sirven los archivos (siempre web/, independientemente de desde dónde se ejecute node)
 const PORT = 8080;
-const ROOT_DIR = path.resolve('.');
+const ROOT_DIR = import.meta.dirname;
 
 // Tipos MIME para que el navegador interprete bien cada extensión (incluidos .wasm y .onnx)
 const MIME_TYPES = {
@@ -23,6 +23,7 @@ const server = http.createServer((req, res) => {
   // Cabeceras de aislamiento de origen necesarias para crossOriginIsolated y SharedArrayBuffer
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
 
   // Política de seguridad: permite scripts/wasm locales, workers desde 'self' o blob:, y limita conexiones a 'self'
   res.setHeader(

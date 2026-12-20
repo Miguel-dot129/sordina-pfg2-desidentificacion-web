@@ -1,0 +1,27 @@
+# Entornos virtuales, dependencias y cachés
+python/.venv/
+python/__pycache__/
+**/__pycache__/
+*.pyc
+web/node_modules/
+web/vendor/
+
+# Pesos de modelos exportados (se regeneran con python/export_model.py)
+web/models/
+*.onnx
+*.onnx.data
+*.safetensors
+*.bin
+
+# Salidas locales de pruebas, logs y datos restringidos (NUNCA subir BANCO ni resultados con texto)
+python/out/
+data/
+banco/
+BANCO/
+logs/
+*.jsonl
+
+# Archivos de sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
