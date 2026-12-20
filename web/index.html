@@ -1,17 +1,129 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- Codificación UTF-8 para tildes, eñes y caracteres especiales -->
     <meta charset="UTF-8" />
-    <title>PFG - Banco de desidentificación</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PFG 2 (SORDINA) — Banco de desidentificación en el navegador</title>
+    <style>
+      :root {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: #1f2937;
+        background: #f8fafc;
+      }
+      body {
+        max-width: 980px;
+        margin: 24px auto;
+        padding: 0 16px 48px;
+        line-height: 1.5;
+      }
+      h1 { margin-bottom: 4px; font-size: 1.55rem; }
+      .subtitle { color: #475569; margin-top: 0; font-size: 0.95rem; }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 16px 0;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+      .card h2 { margin-top: 0; font-size: 1.1rem; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: #e2e8f0;
+      }
+      .badge.ok { background: #dcfce7; color: #166534; }
+      .badge.warn { background: #fef3c7; color: #92400e; }
+      .badge.err { background: #fee2e2; color: #991b1b; }
+      button {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid #1d4ed8;
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      button.secondary { background: #ffffff; color: #1d4ed8; }
+      select, textarea {
+        font-family: inherit;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px;
+      }
+      textarea { width: 100%; box-sizing: border-box; min-height: 82px; resize: vertical; }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 0.82rem;
+        max-height: 320px;
+      }
+      .meta { font-size: 0.88rem; color: #475569; margin-top: 8px; }
+      .notice {
+        background: #eff6ff;
+        border-left: 4px solid #2563eb;
+        padding: 8px 12px;
+        font-size: 0.88rem;
+        margin-top: 8px;
+      }
+    </style>
   </head>
   <body>
-    <h1>Banco de pruebas en navegador</h1>
+    <h1>Banco de desidentificación en el navegador (SORDINA / PFG 2)</h1>
+    <p class="subtitle">
+      Hito 1 — Inferencia NER local en Web Worker con ONNX Runtime Web (WebAssembly CPU) y contrato <code>sordina-spans/0.1</code>.
+    </p>
 
-    <!-- Texto inicial mientras se ejecuta app.js; luego se reemplaza por el diagnóstico -->
-    <p id="status">Comprobando entorno...</p>
+    <section class="card">
+      <h2>1. Entorno aislado y estado del Web Worker</h2>
+      <p id="status" class="meta">Comprobando entorno...</p>
+      <div class="row">
+        <label for="threads-select"><strong>Hilos Wasm:</strong></label>
+        <select id="threads-select">
+          <option value="auto" selected>Multihilo automático (hasta 4)</option>
+          <option value="1">1 hilo (monohilo)</option>
+        </select>
+        <button id="btn-load">Cargar modelo (33M fp32) en Web Worker</button>
+        <span id="worker-badge" class="badge">Sin cargar</span>
+      </div>
+      <div class="meta" id="load-metrics"></div>
+      <div class="meta" id="heartbeat-info">Latido del hilo principal (demuestra que la interfaz no se congela): —</div>
+      <div class="notice">
+        <strong>Privacidad:</strong> usa únicamente textos sintéticos o públicos. El JSON <code>sordina-spans/0.1</code> y las descargas <strong>nunca</strong> incluyen el texto original.
+      </div>
+    </section>
 
-    <!-- Carga el script principal desde la raíz servida por el servidor -->
-    <script src="/app.js"></script>
+    <section class="card">
+      <h2>2. Prueba rápida con un texto sintético</h2>
+      <textarea id="input-text">El paciente Carlos Navarro Ruiz, con DNI 12345678Z, facilitó su teléfono +34 612 345 678 y correo carlos.navarro@ejemplo.es para el seguimiento.</textarea>
+      <div class="row" style="margin-top: 10px;">
+        <button id="btn-infer" disabled>Ejecutar inferencia en Web Worker</button>
+        <span id="infer-metrics" class="meta" style="margin-top: 0;"></span>
+      </div>
+      <pre id="single-output">// Pulsa «Cargar modelo» y luego «Ejecutar inferencia» para ver el JSON sordina-spans/0.1.</pre>
+    </section>
+
+    <section class="card">
+      <h2>3. Lote de validación Hito 1 (20 textos sintéticos — Banda 3)</h2>
+      <p class="meta" style="margin-top: 0;">
+        Ejecuta los 20 textos de <code>/shared/synthetic_20.json</code> dentro del Web Worker (incluido el caso negativo y el de emojis) y permite descargar <code>h1_band3_browser.json</code> para compararlo con Python.
+      </p>
+      <div class="row">
+        <button id="btn-batch" disabled>Ejecutar lote de 20 textos</button>
+        <button id="btn-download" class="secondary" disabled>Descargar h1_band3_browser.json</button>
+        <span id="batch-status" class="meta" style="margin-top: 0;"></span>
+      </div>
+      <pre id="batch-output">// Aquí aparecerá el resumen del lote (sin texto original).</pre>
+    </section>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>
