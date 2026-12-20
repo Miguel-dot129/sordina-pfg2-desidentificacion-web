@@ -1,0 +1,15 @@
+{
+  "name": "sordina-pfg2-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependencias web locales (100 % offline en ejecución) del banco de desidentificación en el navegador (PFG 2 / SORDINA).",
+  "scripts": {
+    "prepare-vendor": "node scripts/copy_vendor.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.4.0",
+    "onnxruntime-web": "^1.20.1"
+  }
+}
